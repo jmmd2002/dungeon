@@ -90,10 +90,16 @@ func _pickup(item_id: int, slot: int) -> void:
 	var item: Item = Game.items.get_item(item_id)
 	if item == null:
 		return # Bad request
-	if slots[slot] != 0 or not player.interactor.can_reach(item.global_position):
-		return # Slot is full or item is too far away
-	if item.request_pickup(): # ask item to get picked up
-		_set_slot(slot, item_id)
+	if not player.interactor.can_reach(item.global_position):
+		return # Item is too far away
+	if not item.request_pickup():
+		return # Someone else already has it
+
+	var target_slot: int = _free_slot(slot)
+	if target_slot == -1: # Inventory full: swap with the held item
+		target_slot = slot
+		_release(slot)
+	_set_slot(target_slot, item_id)
 
 
 # Host controlls drops
@@ -105,11 +111,9 @@ func _drop(slot: int) -> void:
 		return # Players can only ask for themselves
 	if slot < 0 or slot >= SIZE:
 		return # Bad request
-	var item: Item = Game.items.get_item(slots[slot])
-	if item == null:
+	if slots[slot] == 0:
 		return # Slot is empty
-	_set_slot(slot, 0)
-	item.request_drop() #ask item to get dropped
+	_release(slot)
 
 ##############################
 # Internal helpers
@@ -127,3 +131,19 @@ func _set_slot(slot: int, item_id: int) -> void:
 	var new_slots: PackedInt32Array = slots.duplicate()
 	new_slots[slot] = item_id
 	slots = new_slots
+
+func _free_slot(preferred: int) -> int:
+	# Find next free slot or -1 if inventory is full
+	if slots[preferred] == 0:
+		return preferred
+	for slot: int in SIZE:
+		if slots[slot] == 0:
+			return slot
+	return -1
+
+func _release(slot: int) -> void:
+	# Release an empty slot
+	assert(slots[slot] != 0, "Releasing an empty slot")
+	var item: Item = Game.items.get_item(slots[slot])
+	_set_slot(slot, 0)
+	item.request_drop()

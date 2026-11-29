@@ -42,3 +42,8 @@ func remove_player(id: int) -> void:
 
 func get_player(id: int) -> Player:
 	return get_node(str(id)) as Player
+
+func get_players() -> Array[Player]:
+	var players: Array[Player] = []
+	players.assign(get_children())
+	return players

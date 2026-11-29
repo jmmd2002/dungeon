@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DamageEffect" format=3 uid="uid://crx6sbolc31ds"]
+
+[ext_resource type="Script" uid="uid://clfq3fatkyb6b" path="res://Effects/damage_effect.gd" id="1_sxuqf"]
+
+[resource]
+script = ExtResource("1_sxuqf")
+amount = 0.4
+metadata/_custom_type_script = "uid://clfq3fatkyb6b"

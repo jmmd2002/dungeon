@@ -57,7 +57,7 @@ func try_pickup(item: Item) -> void:
 #############################
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not is_multiplayer_authority():
+	if not is_multiplayer_authority() or not player.can_act():
 		return # end early if not controlling
 
 	if event.is_action_pressed("drop"):

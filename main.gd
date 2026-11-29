@@ -13,7 +13,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		started = NW.host() == OK
 	elif event.keycode == KEY_J:
 		print("hello")
-		started = NW.join("192.168.1.103") == OK
+		started = NW.join("127.0.0.1") == OK
 
 func _on_connection_ended(message: String) -> void:
 	print(message)

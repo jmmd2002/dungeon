@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://xb7rnx1pwwtv" path="res://Players/player.gd" id="1_l8h54"]
 [ext_resource type="Script" uid="uid://dha1w01tftuqp" path="res://Players/interactor.gd" id="2_dju3o"]
 [ext_resource type="Script" uid="uid://bguop62svfwcy" path="res://Players/inventory.gd" id="2_fq5u1"]
+[ext_resource type="Script" uid="uid://l1i0ud4fhmpv" path="res://Players/spectator.gd" id="3_jcevb"]
+[ext_resource type="Script" uid="uid://bm45lv2pf6sb4" path="res://Players/wound_track.gd" id="4_k6ps1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7x0ad"]
 margin = 0.0
@@ -31,6 +33,18 @@ properties/3/replication_mode = 2
 properties/0/path = NodePath("Inventory:slots")
 properties/0/spawn = true
 properties/0/replication_mode = 2
+properties/1/path = NodePath("Body:minor")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("Body:wounds")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath("Mind:minor")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("Mind:wounds")
+properties/4/spawn = true
+properties/4/replication_mode = 2
 
 [node name="Player" type="CharacterBody3D" unique_id=300890583]
 script = ExtResource("1_l8h54")
@@ -55,8 +69,21 @@ script = ExtResource("2_dju3o")
 [node name="HoldPoint" type="Marker3D" parent="Head/View" unique_id=246998388]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.3, -0.6)
 
+[node name="ThirdPerson" type="SpringArm3D" parent="." unique_id=1659368002]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.5, 0)
+spring_length = 3.0
+script = ExtResource("3_jcevb")
+
+[node name="Camera3D" type="Camera3D" parent="ThirdPerson" unique_id=797690560]
+
 [node name="Inventory" type="Node3D" parent="." unique_id=1430958380]
 script = ExtResource("2_fq5u1")
+
+[node name="Body" type="Node" parent="." unique_id=1612360117]
+script = ExtResource("4_k6ps1")
+
+[node name="Mind" type="Node" parent="." unique_id=1068479306]
+script = ExtResource("4_k6ps1")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1430635263]
 replication_config = SubResource("SceneReplicationConfig_hvfyp")

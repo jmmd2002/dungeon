@@ -16,16 +16,18 @@ func _process(_delta: float) -> void:
 		return # end early if not controlling
 
 	var target: Object = get_collider()
-	if target == null:
+	if not target is Interactable or not player.can_act():
 		Game.hud.reset_prompt()
 		return # nothing to interact with
 
-	Game.hud.show_prompt(_get_prompt(target))
+	Game.hud.show_prompt(target.get_prompt())
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
 		return # end early if not controlling
+	if not player.can_act():
+		return
 
 	var target: Object = get_collider()
 	if not target is Interactable:
@@ -45,13 +47,3 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func can_reach(point: Vector3) -> bool:
 	return global_position.distance_to(point) <= REACH + REACH_TOLERANCE
-
-##########################
-# Internal helpers
-##########################
-
-func _get_prompt(target: Object) -> String:
-	if target is Interactable:
-		return target.get_prompt()
-
-	return ""

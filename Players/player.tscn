@@ -2,16 +2,14 @@
 
 [ext_resource type="Script" uid="uid://xb7rnx1pwwtv" path="res://Players/player.gd" id="1_l8h54"]
 [ext_resource type="Script" uid="uid://dha1w01tftuqp" path="res://Players/interactor.gd" id="2_dju3o"]
+[ext_resource type="PackedScene" uid="uid://bdq6ajic6fjrf" path="res://Assets/models/mixamo_base.glb" id="2_ey0s5"]
 [ext_resource type="Script" uid="uid://bguop62svfwcy" path="res://Players/inventory.gd" id="2_fq5u1"]
+[ext_resource type="Script" uid="uid://ci3b2ao61oxr2" path="res://Players/player_animation.gd" id="3_5k41c"]
 [ext_resource type="Script" uid="uid://l1i0ud4fhmpv" path="res://Players/spectator.gd" id="3_jcevb"]
 [ext_resource type="Script" uid="uid://bm45lv2pf6sb4" path="res://Players/wound_track.gd" id="4_k6ps1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7x0ad"]
 margin = 0.0
-radius = 0.4
-height = 1.8
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_ig7tw"]
 radius = 0.4
 height = 1.8
 
@@ -49,11 +47,15 @@ properties/4/replication_mode = 2
 [node name="Player" type="CharacterBody3D" unique_id=300890583]
 script = ExtResource("1_l8h54")
 
+[node name="Model" parent="." unique_id=81162817 instance=ExtResource("2_ey0s5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.9, 0)
+
+[node name="Animation" type="Node" parent="." unique_id=1667789128 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("3_5k41c")
+animation_player = NodePath("../Model/AnimationPlayer")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1155383759]
 shape = SubResource("CapsuleShape3D_7x0ad")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1766480876]
-mesh = SubResource("CapsuleMesh_ig7tw")
 
 [node name="Head" type="Node3D" parent="." unique_id=1433917713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
@@ -93,3 +95,5 @@ replication_config = SubResource("SceneReplicationConfig_hvfyp")
 
 [node name="HostSync" type="MultiplayerSynchronizer" parent="." unique_id=1856814793]
 replication_config = SubResource("SceneReplicationConfig_l8h54")
+
+[editable path="Model"]

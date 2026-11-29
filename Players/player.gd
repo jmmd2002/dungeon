@@ -17,7 +17,7 @@ const DEAD_HEIGHT: float = -0.5 # Lying down
 @onready var inventory: Inventory = $Inventory
 @onready var spectator: Spectator = $ThirdPerson
 
-@onready var mesh: MeshInstance3D = $MeshInstance3D
+@onready var model: Node3D = $Model
 
 @onready var body: WoundTrack = $Body
 @onready var mind: WoundTrack = $Mind
@@ -44,6 +44,7 @@ func _ready() -> void:
 	# Draw HUD
 	if is_multiplayer_authority():
 		Game.hud.watch(self)
+		_set_model_visible(false)
 
 
 #############################
@@ -106,11 +107,11 @@ func is_dead() -> bool:
 	return body.is_dead() or mind.is_dead()
 
 func _die() -> void:
-	mesh.rotation.x = -PI / 2
-	mesh.position.y = DEAD_HEIGHT
+	model.rotation.x = -PI / 2 # Temporary until the knock_down animation
 	head.position.y = DEAD_HEIGHT
 
 	if is_multiplayer_authority():
+		_set_model_visible(true)
 		spectator.start() # start spectator view
 
 func apply_effect(effect: Effect) -> void:
@@ -139,3 +140,16 @@ func can_look() -> bool:
 
 func can_act() -> bool: # Use items and interact
 	return not is_dead()
+
+
+############################
+# Internal helpers
+############################
+
+# Our own body only casts a shadow, so the first-person camera isn't inside our head
+func _set_model_visible(visible_to_self: bool) -> void:
+	var mode: GeometryInstance3D.ShadowCastingSetting = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	if not visible_to_self:
+		mode = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	for node: Node in model.find_children("*", "MeshInstance3D"):
+		(node as MeshInstance3D).cast_shadow = mode

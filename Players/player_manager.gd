@@ -3,6 +3,8 @@ extends Node3D
 
 const PLAYER: PackedScene = preload(P.PLAYER)
 
+@export var spawner: MultiplayerSpawner
+
 #############################
 # Initialization
 #############################
@@ -14,6 +16,7 @@ func _exit_tree() -> void:
 	Game.players = null
 
 func _ready() -> void:
+	spawner.spawn_function = _create_player
 	NW.server_started.connect(_on_server_started)
 
 func _on_server_started() -> void:
@@ -21,16 +24,19 @@ func _on_server_started() -> void:
 	multiplayer.peer_disconnected.connect(remove_player)
 	add_player(1) # The host is always peer 1
 
+func _create_player(data: Array) -> Player:
+	var player: Player = PLAYER.instantiate()
+	player.name = str(data[0])
+	player.position = data[1]
+	return player
+
 ####################################
 # API
 ####################################
 
 func add_player(id: int) -> void:
-	var player: Player = PLAYER.instantiate()
-	player.name = str(id)
-	player.position = Vector3(randf_range(-3, 3), 5, randf_range(-3, 3))
-	
-	add_child(player, true) # node name = id
+	var spawn_position: Vector3 = Vector3(randf_range(-3, 3), 5, randf_range(-3, 3))
+	spawner.spawn([id, spawn_position])
 
 func remove_player(id: int) -> void:
 	var player: Player = get_player(id)

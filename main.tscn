@@ -29,8 +29,9 @@ script = ExtResource("1_0xm2m")
 [node name="Items" type="Node3D" parent="." unique_id=1203948571]
 script = ExtResource("3_items")
 
-[node name="Players" type="Node3D" parent="." unique_id=331187695]
+[node name="Players" type="Node3D" parent="." unique_id=331187695 node_paths=PackedStringArray("spawner")]
 script = ExtResource("3_h2yge")
+spawner = NodePath("../PlayerSpawner")
 
 [node name="Ring" type="StaticBody3D" parent="." unique_id=1425152952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.323383, 0.6586437, 0)
@@ -45,14 +46,6 @@ mesh = SubResource("BoxMesh_rs1r3")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1392559746]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
-
-[node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=949536974]
-_spawnable_scenes = PackedStringArray("uid://cuct533q6aev4")
-spawn_path = NodePath("../Players")
-
-[node name="ItemSpawner" type="MultiplayerSpawner" parent="." unique_id=1328304369]
-_spawnable_scenes = PackedStringArray("uid://copu7raa2wowx", "uid://copu7raa2wowx")
-spawn_path = NodePath("../Items")
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=2000232000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -71,3 +64,11 @@ transform = Transform3D(0.5194493, 0, -0.85450137, 0, 1, 0, 0.85450137, 0, 0.519
 material_override = SubResource("StandardMaterial3D_7mycd")
 use_collision = true
 size = Vector3(4.7993164, 2.0770264, 1.9803467)
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=949536974]
+_spawnable_scenes = PackedStringArray("<null>")
+spawn_path = NodePath("../Players")
+
+[node name="ItemSpawner" type="MultiplayerSpawner" parent="." unique_id=1328304369]
+_spawnable_scenes = PackedStringArray("uid://copu7raa2wowx", "uid://copu7raa2wowx")
+spawn_path = NodePath("../Items")

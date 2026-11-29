@@ -6,20 +6,6 @@
 [node name="HUD" type="CanvasLayer" unique_id=126549181]
 script = ExtResource("1_bytes")
 
-[node name="Hotbar" type="HBoxContainer" parent="." unique_id=805240955]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_top = -16.0
-offset_bottom = -16.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-theme_override_constants/separation = 8
-script = ExtResource("1_ne75i")
-
 [node name="Crosshair" type="ColorRect" parent="." unique_id=1241827575]
 anchors_preset = 8
 anchor_left = 0.5
@@ -34,3 +20,26 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 1, 1, 0.5372549)
+
+[node name="Bottom" type="VBoxContainer" parent="." unique_id=1846203517]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Prompt" type="Label" parent="Bottom" unique_id=632857866]
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hotbar" type="HBoxContainer" parent="Bottom" unique_id=805240955]
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 8
+script = ExtResource("1_ne75i")

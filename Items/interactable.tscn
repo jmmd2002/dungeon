@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c80lm5qtpk82a"]
+
+[ext_resource type="Script" uid="uid://b2i21upbhdok7" path="res://Items/interactable.gd" id="1_1ksqo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ksqo"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[node name="Interactable" type="Area3D" unique_id=277061845]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_1ksqo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=557868242]
+shape = SubResource("BoxShape3D_1ksqo")

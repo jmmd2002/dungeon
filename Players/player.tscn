@@ -48,7 +48,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 
 [node name="InteractRay" type="RayCast3D" parent="Head/View" unique_id=160309942]
 target_position = Vector3(0, 0, -2)
-collision_mask = 3
+collision_mask = 5
+collide_with_areas = true
 script = ExtResource("2_dju3o")
 
 [node name="HoldPoint" type="Marker3D" parent="Head/View" unique_id=246998388]

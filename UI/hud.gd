@@ -1,7 +1,8 @@
 class_name HUD
 extends CanvasLayer
 
-@onready var hotbar: Hotbar = $Hotbar
+@onready var hotbar: Hotbar = $Bottom/Hotbar
+@onready var prompt: Label = $Bottom/Prompt
 
 
 func _enter_tree() -> void:
@@ -17,3 +18,9 @@ func watch(player: Player) -> void:
 	hotbar.watch(player.inventory)
 	player.tree_exiting.connect(hide)
 	visible = true
+
+func show_prompt(text: String) -> void:
+	prompt.text = text
+
+func reset_prompt() -> void:
+	prompt.text = ""

@@ -10,6 +10,7 @@ const MAX_DROP_DISTANCE: float = 10.0
 
 var is_held: bool = false #synched
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
+@onready var interactable: Interactable = $Interactable
 
 ##############################
 # Initialization and checks
@@ -17,7 +18,8 @@ var is_held: bool = false #synched
 
 func _ready() -> void:
 	collision_shape.disabled = is_held #check held status
-
+	interactable.set_enabled(not is_held)
+	interactable.prompts[&"pick_up"] = "Pick up %s ($%d)" % [display_name, value]
 
 ################################
 # Requests (host only)
@@ -51,7 +53,7 @@ func request_drop() -> void:
 func _set_held(held: bool) -> void:
 	is_held = held
 	collision_shape.disabled = held
-
+	interactable.set_enabled(not held)
 # The host tells every machine where the item is
 @rpc("authority", "call_local", "reliable")
 func _place_at(new_transform: Transform3D) -> void:

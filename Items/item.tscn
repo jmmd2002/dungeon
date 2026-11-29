@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://copu7raa2wowx"]
 
 [ext_resource type="Script" uid="uid://bimuqhcsha8xw" path="res://Items/item.gd" id="1_bkywi"]
+[ext_resource type="PackedScene" uid="uid://c80lm5qtpk82a" path="res://Items/interactable.tscn" id="2_p2kau"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rs1r3"]
 size = Vector3(0.3, 0.3, 0.3)
@@ -29,6 +30,8 @@ properties/3/replication_mode = 0
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_bkywi")
+
+[node name="Interactable" parent="." unique_id=277061845 instance=ExtResource("2_p2kau")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=519728954]
 shape = SubResource("BoxShape3D_rs1r3")

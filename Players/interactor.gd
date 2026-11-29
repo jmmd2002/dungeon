@@ -11,24 +11,33 @@ func _ready() -> void:
 	# Interact range
 	target_position = Vector3(0, 0, -REACH)
 
+func _process(_delta: float) -> void:
+	if not is_multiplayer_authority():
+		return # end early if not controlling
+
+	var target: Object = get_collider()
+	if target == null:
+		Game.hud.reset_prompt()
+		return # nothing to interact with
+
+	Game.hud.show_prompt(_get_prompt(target))
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
 		return # end early if not controlling
 
-	if event.is_action_pressed("interact"):
-		_interact()
-
-
-func _interact() -> void:
 	var target: Object = get_collider()
+	if not target is Interactable:
+		return # nothing to interact with
 
 	# Items
-	if target is Item:
-		player.inventory.try_pickup(target)
-	
+	if event.is_action_pressed("pick_up") and target.get_parent() is Item:
+		player.inventory.try_pickup(target.get_parent())
+
 	# Others
-	
+	elif event.is_action_pressed("interact") and target.prompts.has(&"interact"):
+		target.interact(player)
 
 #############################3
 # Getters
@@ -36,3 +45,13 @@ func _interact() -> void:
 
 func can_reach(point: Vector3) -> bool:
 	return global_position.distance_to(point) <= REACH + REACH_TOLERANCE
+
+##########################
+# Internal helpers
+##########################
+
+func _get_prompt(target: Object) -> String:
+	if target is Interactable:
+		return target.get_prompt()
+
+	return ""

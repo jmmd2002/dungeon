@@ -13,6 +13,7 @@ const DEAD_HEIGHT: float = -0.5 # Lying down
 @onready var view: Camera3D = $Head/View
 @onready var interactor: Interactor = $Head/View/InteractRay
 @onready var hold_point: Marker3D = $Head/View/HoldPoint
+@onready var left_hold_point: Marker3D = $Head/View/LeftHoldPoint
 @onready var inventory: Inventory = $Inventory
 @onready var spectator: Spectator = $ThirdPerson
 

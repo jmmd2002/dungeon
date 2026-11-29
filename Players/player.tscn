@@ -69,6 +69,9 @@ script = ExtResource("2_dju3o")
 [node name="HoldPoint" type="Marker3D" parent="Head/View" unique_id=246998388]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.3, -0.6)
 
+[node name="LeftHoldPoint" type="Marker3D" parent="Head/View" unique_id=1379797013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, -0.3, -0.6)
+
 [node name="ThirdPerson" type="SpringArm3D" parent="." unique_id=1659368002]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.5, 0)
 spring_length = 3.0

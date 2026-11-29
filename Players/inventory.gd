@@ -4,6 +4,7 @@ extends Node
 signal changed
 
 const SIZE: int = 4
+const LEFT_HAND: int = SIZE # left hand item slot
 
 # Item IDs stored in inv; 0 means empty
 # Host sets each players inventory
@@ -25,7 +26,7 @@ var selected_slot: int = 0:
 #############################
 
 func _init() -> void:
-	slots.resize(SIZE)
+	slots.resize(SIZE + 1) # +1 for left hand
 
 func _process(_delta: float) -> void:
 
@@ -34,7 +35,9 @@ func _process(_delta: float) -> void:
 		var item: Item = Game.items.get_item(slots[slot]) # null for empty slots
 		if item != null:
 			item.follow_hand(player.hold_point.global_transform, slot == selected_slot)
-
+	var left_item: Item = Game.items.get_item(slots[LEFT_HAND])
+	if left_item != null:
+		left_item.follow_hand(player.left_hold_point.global_transform, true)
 
 ##############################
 # Getters
@@ -66,6 +69,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_select_slot(selected_slot + 1)
 	elif event.is_action_pressed("slot_previous"):
 		_select_slot(selected_slot - 1)
+	elif event.is_action_pressed("swap_left_hand"):
+		_swap_left_hand.rpc_id(1, selected_slot)
 	else:
 		var slot: int = _number_key_slot(event)
 		if slot != -1:
@@ -100,6 +105,24 @@ func _pickup(item_id: int, slot: int) -> void:
 		target_slot = slot
 		_release(slot)
 	_set_slot(target_slot, item_id)
+
+# Host controls moving items between the selected slot and the left hand
+@rpc("any_peer", "call_local", "reliable")
+func _swap_left_hand(slot: int) -> void:
+	if not multiplayer.is_server():
+		return
+	if multiplayer.get_remote_sender_id() != get_multiplayer_authority():
+		return # Players can only ask for themselves
+	if slot < 0 or slot >= SIZE:
+		return # Bad request
+	if slots[slot] == 0 and slots[LEFT_HAND] == 0:
+		return # Nothing to move
+
+	# One new array so the sync sends a single change
+	var new_slots: PackedInt32Array = slots.duplicate()
+	new_slots[slot] = slots[LEFT_HAND]
+	new_slots[LEFT_HAND] = slots[slot]
+	slots = new_slots
 
 
 # Host controlls drops

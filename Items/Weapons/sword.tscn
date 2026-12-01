@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b418cm11ir6tq"]
+
+[ext_resource type="PackedScene" uid="uid://copu7raa2wowx" path="res://Items/item.tscn" id="1_5f14o"]
+[ext_resource type="Script" uid="uid://ckctwc2r40axe" path="res://Items/Weapons/sword.gd" id="2_w2n76"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j5iem"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5iem"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j5iem"]
+size = Vector3(0.08, 0.08, 0.9)
+
+[node name="Sword" unique_id=960589478 instance=ExtResource("1_5f14o")]
+script = ExtResource("2_w2n76")
+display_name = "Sword"
+weight = 0.04
+value = 40
+half_height = 0.04
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=519728954]
+shape = SubResource("BoxShape3D_j5iem")
+
+[node name="MeshInstance3D" parent="." index="2" unique_id=492834884]
+material_override = SubResource("StandardMaterial3D_j5iem")
+mesh = SubResource("BoxMesh_j5iem")

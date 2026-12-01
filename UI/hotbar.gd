@@ -2,6 +2,7 @@ class_name Hotbar
 extends HBoxContainer
 
 const SLOT: PackedScene = preload(P.HOTBAR_SLOT)
+const LEFT_HAND_GAP: float = 32.0
 
 var _inventory: Inventory
 var _left_hand_box: HotbarSlot
@@ -13,6 +14,11 @@ func watch(inventory: Inventory) -> void:
 	# Added first, so the HBoxContainer puts it on the left
 	_left_hand_box = SLOT.instantiate()
 	add_child(_left_hand_box)
+
+	var gap: Control = Control.new()
+	gap.custom_minimum_size.x = LEFT_HAND_GAP
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(gap)
 
 	for i: int in Inventory.SIZE:
 		var box: HotbarSlot = SLOT.instantiate()

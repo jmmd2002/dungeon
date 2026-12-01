@@ -56,7 +56,7 @@ func try_pickup(item: Item) -> void:
 
 
 #############################
-# Player control
+# Item control
 #############################
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -71,6 +71,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_select_slot(selected_slot - 1)
 	elif event.is_action_pressed("swap_left_hand"):
 		_swap_left_hand.rpc_id(1, selected_slot)
+	elif event.is_action_pressed("use_right"):
+		_try_use(selected_slot)
+	elif event.is_action_pressed("use_left"):
+		_try_use(LEFT_HAND)
 	else:
 		var slot: int = _number_key_slot(event)
 		if slot != -1:
@@ -82,6 +86,10 @@ func _select_slot(slot: int) -> void:
 func _drop_item() -> void:
 	if get_held_item() != null:
 		_drop.rpc_id(1, selected_slot)
+
+func _try_use(slot: int) -> void:
+	if slots[slot] != 0:
+		_use.rpc_id(1, slot)
 
 # Host controlls pickups
 @rpc("any_peer", "call_local", "reliable")
@@ -137,6 +145,20 @@ func _drop(slot: int) -> void:
 	if slots[slot] == 0:
 		return # Slot is empty
 	_release(slot)
+
+# Host controls item use
+@rpc("any_peer", "call_local", "reliable")
+func _use(slot: int) -> void:
+	if not multiplayer.is_server():
+		return
+	if multiplayer.get_remote_sender_id() != get_multiplayer_authority():
+		return # Players can only ask for themselves
+	if slot < 0 or slot > LEFT_HAND:
+		return # Bad request
+	var item: Item = Game.items.get_item(slots[slot])
+	if item == null:
+		return # Slot is empty
+	item.use(player)
 
 ##############################
 # Internal helpers

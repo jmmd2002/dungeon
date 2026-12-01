@@ -22,19 +22,17 @@ func _ready() -> void:
 	interactable.prompts[&"pick_up"] = "Pick up %s ($%d)" % [display_name, value]
 
 ################################
-# Requests (host only)
+# Requests
 ################################
 
-# Host only: an item that's already held can't be picked up
 func request_pickup() -> bool:
 	if is_held:
 		return false
 	_set_held.rpc(true)
 	return true
 
-# Host only: finds the floor below the item, then tells every machine
 func request_drop() -> void:
-	await get_tree().physics_frame # The physics world is only safe to query here
+	await get_tree().physics_frame 
 	var from: Vector3 = global_position
 	var to: Vector3 = from + Vector3.DOWN * MAX_DROP_DISTANCE
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, 1)
@@ -44,8 +42,11 @@ func request_drop() -> void:
 		landing = hit.position + Vector3.UP * half_height
 	_place_at.rpc(Transform3D(Basis.IDENTITY, landing))
 
+func use(_user: Player) -> void:
+	print("%s used %s" % [_user.name, display_name])
+
 ################################
-# Announcements (every machine)
+# Announcements
 ################################
 
 # The host tells every machine whether the item is held
@@ -54,6 +55,7 @@ func _set_held(held: bool) -> void:
 	is_held = held
 	collision_shape.disabled = held
 	interactable.set_enabled(not held)
+	
 # The host tells every machine where the item is
 @rpc("authority", "call_local", "reliable")
 func _place_at(new_transform: Transform3D) -> void:

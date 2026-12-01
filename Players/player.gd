@@ -107,7 +107,6 @@ func is_dead() -> bool:
 	return body.is_dead() or mind.is_dead()
 
 func _die() -> void:
-	model.rotation.x = -PI / 2 # Temporary until the knock_down animation
 	head.position.y = DEAD_HEIGHT
 
 	if is_multiplayer_authority():

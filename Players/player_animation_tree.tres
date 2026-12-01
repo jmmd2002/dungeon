@@ -1,0 +1,78 @@
+[gd_resource type="AnimationNodeStateMachine" format=3]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3noks"]
+animation = &"knock_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2jqsd"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_il2p7"]
+animation = &"walking"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_iyw53"]
+animation = &"walk_back/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_re5gd"]
+animation = &"walk_left/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hxnw6"]
+animation = &"walk_right/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_28wow"]
+animation = &"running"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5hypj"]
+animation = &"run_back/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ihe3a"]
+animation = &"run_left/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v3m6l"]
+animation = &"run_right/mixamo_com"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_587b2"]
+min_space = Vector2(-4, -4)
+max_space = Vector2(4, 4)
+snap = Vector2(0.5, 0.5)
+x_label = "right"
+y_label = "forward"
+blend_point_0/node = SubResource("AnimationNodeAnimation_2jqsd")
+blend_point_0/pos = Vector2(0, 0)
+blend_point_0/name = &"idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_il2p7")
+blend_point_1/pos = Vector2(0, 1.5)
+blend_point_1/name = &"walk_forward"
+blend_point_2/node = SubResource("AnimationNodeAnimation_iyw53")
+blend_point_2/pos = Vector2(0, -1.5)
+blend_point_2/name = &"walk_back"
+blend_point_3/node = SubResource("AnimationNodeAnimation_re5gd")
+blend_point_3/pos = Vector2(-1.5, 0)
+blend_point_3/name = &"walk_left"
+blend_point_4/node = SubResource("AnimationNodeAnimation_hxnw6")
+blend_point_4/pos = Vector2(1.5, 0)
+blend_point_4/name = &"walk_right"
+blend_point_5/node = SubResource("AnimationNodeAnimation_28wow")
+blend_point_5/pos = Vector2(0, 4)
+blend_point_5/name = &"run_forward"
+blend_point_6/node = SubResource("AnimationNodeAnimation_5hypj")
+blend_point_6/pos = Vector2(0, -4)
+blend_point_6/name = &"run_back"
+blend_point_7/node = SubResource("AnimationNodeAnimation_ihe3a")
+blend_point_7/pos = Vector2(-4, 0)
+blend_point_7/name = &"run_left"
+blend_point_8/node = SubResource("AnimationNodeAnimation_v3m6l")
+blend_point_8/pos = Vector2(4, 0)
+blend_point_8/name = &"run_right"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bkotd"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wp1ds"]
+xfade_time = 0.2
+
+[resource]
+states/dead/node = SubResource("AnimationNodeAnimation_3noks")
+states/dead/position = Vector2(550, 100)
+states/move/node = SubResource("AnimationNodeBlendSpace2D_587b2")
+states/move/position = Vector2(300, 100)
+transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_bkotd"), "move", "dead", SubResource("AnimationNodeStateMachineTransition_wp1ds")]

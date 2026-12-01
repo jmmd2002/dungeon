@@ -1,42 +1,27 @@
 class_name PlayerAnimation
 extends Node
 
-const IDLE_BELOW: float = 0.3 # m/s; slower than this counts as standing still
-const RUN_ABOVE: float = 2.5 # m/s; faster than this uses the running animation
-const BLEND_TIME: float = 0.2 # Seconds to fade between animations
-const SMOOTHING: float = 10.0 # Higher reacts faster; lower hides network jitter
+const BLEND_SPEED: float = 25.0
+const DEAD_STATE: StringName = &"dead"
 
-@export var animation_player: AnimationPlayer
+@export var animation_tree: AnimationTree
+@export var head_look: LookAtModifier3D
 
 @onready var player: Player = owner as Player
+@onready var _playback: AnimationNodeStateMachinePlayback = animation_tree.get(&"parameters/playback")
 
-var _last_position: Vector3
-var _speed: float = 0.0
+var _blend: Vector2 = Vector2.ZERO
 
 
-func _ready() -> void:
-	_last_position = player.global_position
-
-# Runs on every machine for every player, using positions they already sync
+# Runs on every machine for every player, using the velocity each player syncs
 func _physics_process(delta: float) -> void:
-	var moved: Vector3 = player.global_position - _last_position
-	_last_position = player.global_position
-	moved.y = 0.0 # Falling and jumping aren't walking
-
-	var current_speed: float = moved.length() / delta
-	_speed = lerpf(_speed, current_speed, minf(SMOOTHING * delta, 1.0))
-
 	if player.is_dead():
-		return # Death pose is handled by the player for now
-	_play(_choose_animation())
+		head_look.active = false
+		if _playback.get_current_node() != DEAD_STATE:
+			_playback.travel(DEAD_STATE)
+		return
 
-func _choose_animation() -> StringName:
-	if _speed < IDLE_BELOW:
-		return &"idle"
-	if _speed > RUN_ABOVE:
-		return &"running"
-	return &"walking"
-
-func _play(animation: StringName) -> void:
-	if animation_player.current_animation != animation:
-		animation_player.play(animation, BLEND_TIME)
+	var local_velocity: Vector3 = player.global_basis.inverse() * player.velocity
+	var target: Vector2 = Vector2(local_velocity.x, -local_velocity.z)
+	_blend = _blend.move_toward(target, BLEND_SPEED * delta)
+	animation_tree.set(&"parameters/move/blend_position", _blend)

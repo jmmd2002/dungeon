@@ -7,6 +7,13 @@
 [ext_resource type="Script" uid="uid://ci3b2ao61oxr2" path="res://Players/player_animation.gd" id="3_5k41c"]
 [ext_resource type="Script" uid="uid://l1i0ud4fhmpv" path="res://Players/spectator.gd" id="3_jcevb"]
 [ext_resource type="Script" uid="uid://bm45lv2pf6sb4" path="res://Players/wound_track.gd" id="4_k6ps1"]
+[ext_resource type="AnimationLibrary" path="res://Assets/animations/walk_back.fbx" id="5_wback"]
+[ext_resource type="AnimationLibrary" path="res://Assets/animations/walk_left.fbx" id="6_wleft"]
+[ext_resource type="AnimationLibrary" path="res://Assets/animations/walk_right.fbx" id="7_wright"]
+[ext_resource type="AnimationLibrary" path="res://Assets/animations/run_back.fbx" id="8_rback"]
+[ext_resource type="AnimationLibrary" path="res://Assets/animations/run_left.fbx" id="9_rleft"]
+[ext_resource type="AnimationLibrary" path="res://Assets/animations/run_right.fbx" id="10_rright"]
+[ext_resource type="AnimationNodeStateMachine" path="res://Players/player_animation_tree.tres" id="11_atree"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7x0ad"]
 margin = 0.0
@@ -26,6 +33,9 @@ properties/2/replication_mode = 1
 properties/3/path = NodePath("Inventory:selected_slot")
 properties/3/spawn = true
 properties/3/replication_mode = 2
+properties/4/path = NodePath(".:velocity")
+properties/4/spawn = true
+properties/4/replication_mode = 1
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_l8h54"]
 properties/0/path = NodePath("Inventory:slots")
@@ -50,15 +60,43 @@ script = ExtResource("1_l8h54")
 [node name="Model" parent="." unique_id=81162817 instance=ExtResource("2_ey0s5")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.9, 0)
 
-[node name="Animation" type="Node" parent="." unique_id=1667789128 node_paths=PackedStringArray("animation_player")]
+[node name="AnimationPlayer" parent="Model" index="1" unique_id=1459281274]
+libraries/walk_back = ExtResource("5_wback")
+libraries/walk_left = ExtResource("6_wleft")
+libraries/walk_right = ExtResource("7_wright")
+libraries/run_back = ExtResource("8_rback")
+libraries/run_left = ExtResource("9_rleft")
+libraries/run_right = ExtResource("10_rright")
+
+[node name="HeadLook" type="LookAtModifier3D" parent="Model/Armature/GeneralSkeleton" unique_id=1740386521]
+target_node = NodePath("../../../../Head/LookTarget")
+bone_name = "Head"
+bone = 5
+forward_axis = 4
+primary_rotation_axis = 0
+use_secondary_rotation = false
+use_angle_limitation = true
+primary_limit_angle = 2.0943952
+duration = 0.1
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1902447713]
+root_node = NodePath("../Model")
+tree_root = ExtResource("11_atree")
+anim_player = NodePath("../Model/AnimationPlayer")
+
+[node name="Animation" type="Node" parent="." unique_id=1667789128 node_paths=PackedStringArray("animation_tree", "head_look")]
 script = ExtResource("3_5k41c")
-animation_player = NodePath("../Model/AnimationPlayer")
+animation_tree = NodePath("../AnimationTree")
+head_look = NodePath("../Model/Armature/GeneralSkeleton/HeadLook")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1155383759]
 shape = SubResource("CapsuleShape3D_7x0ad")
 
 [node name="Head" type="Node3D" parent="." unique_id=1433917713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="LookTarget" type="Marker3D" parent="Head" unique_id=1135520972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
 
 [node name="View" type="Camera3D" parent="Head" unique_id=1460026432]
 

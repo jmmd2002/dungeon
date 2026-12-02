@@ -29,8 +29,12 @@ func watch(inventory: Inventory) -> void:
 	_refresh()
 
 func _refresh() -> void:
+
+	# Highlight active item slots
+
 	var left_item: Item = Game.items.get_item(_inventory.slots[Inventory.LEFT_HAND])
-	_left_hand_box.show_slot(Helpers.key(&"swap_left_hand"), left_item, true) # Always bright: it's always held
+	var left_active: bool = left_item != null and not _inventory.is_left_hand_blocked()
+	_left_hand_box.show_slot(Helpers.key(&"swap_left_hand"), left_item, left_active)
 
 	for slot: int in Inventory.SIZE:
 		var item: Item = Game.items.get_item(_inventory.slots[slot])

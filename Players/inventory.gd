@@ -37,7 +37,7 @@ func _process(_delta: float) -> void:
 			item.follow_hand(player.hold_point.global_transform, slot == selected_slot)
 	var left_item: Item = Game.items.get_item(slots[LEFT_HAND])
 	if left_item != null:
-		left_item.follow_hand(player.left_hold_point.global_transform, true)
+		left_item.follow_hand(player.left_hold_point.global_transform, not is_left_hand_blocked())
 
 ##############################
 # Getters
@@ -46,6 +46,10 @@ func _process(_delta: float) -> void:
 # null if the selected slot is empty or not spawned
 func get_held_item() -> Item:
 	return Game.items.get_item(slots[selected_slot])
+
+func is_left_hand_blocked() -> bool:
+	var held: Item = get_held_item()
+	return held != null and held.two_handed
 
 #############################
 # Setters
@@ -125,6 +129,9 @@ func _swap_left_hand(slot: int) -> void:
 		return # Bad request
 	if slots[slot] == 0 and slots[LEFT_HAND] == 0:
 		return # Nothing to move
+	var moving: Item = Game.items.get_item(slots[slot])
+	if moving != null and moving.two_handed:
+		return # Two-handed items can't go in one hand
 
 	# One new array so the sync sends a single change
 	var new_slots: PackedInt32Array = slots.duplicate()
@@ -155,6 +162,8 @@ func _use(slot: int) -> void:
 		return # Players can only ask for themselves
 	if slot < 0 or slot > LEFT_HAND:
 		return # Bad request
+	if slot == LEFT_HAND and is_left_hand_blocked():
+		return # Both hands are on a two-handed item
 	var item: Item = Game.items.get_item(slots[slot])
 	if item == null:
 		return # Slot is empty

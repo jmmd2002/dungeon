@@ -1,16 +1,18 @@
 class_name Item
 extends StaticBody3D
 
+var is_held: bool = false #synched
+@onready var collision_shape: CollisionShape3D = $CollisionShape3D
+@onready var interactable: Interactable = $Interactable
+const MAX_DROP_DISTANCE: float = 10.0
+
+# Item properties
 @export var display_name: String = "Item"
 @export var weight: float = 1.0
 @export var value: int = 0
 @export var half_height: float = 0.15 # Distance from the center to the bottom
+@export var two_handed: bool = false
 
-const MAX_DROP_DISTANCE: float = 10.0
-
-var is_held: bool = false #synched
-@onready var collision_shape: CollisionShape3D = $CollisionShape3D
-@onready var interactable: Interactable = $Interactable
 
 ##############################
 # Initialization and checks

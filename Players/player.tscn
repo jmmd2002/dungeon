@@ -14,6 +14,7 @@
 [ext_resource type="AnimationLibrary" path="res://Assets/animations/run_left.fbx" id="9_rleft"]
 [ext_resource type="AnimationLibrary" path="res://Assets/animations/run_right.fbx" id="10_rright"]
 [ext_resource type="AnimationNodeStateMachine" path="res://Players/player_animation_tree.tres" id="11_atree"]
+[ext_resource type="AnimationLibrary" path="res://Assets/animations/fall.fbx" id="12_fall"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7x0ad"]
 margin = 0.0
@@ -67,6 +68,7 @@ libraries/walk_right = ExtResource("7_wright")
 libraries/run_back = ExtResource("8_rback")
 libraries/run_left = ExtResource("9_rleft")
 libraries/run_right = ExtResource("10_rright")
+libraries/fall = ExtResource("12_fall")
 
 [node name="HeadLook" type="LookAtModifier3D" parent="Model/Armature/GeneralSkeleton" unique_id=1740386521]
 target_node = NodePath("../../../../Head/LookTarget")

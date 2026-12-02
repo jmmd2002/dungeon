@@ -2100,7 +2100,8 @@ _subresources={
 },
 "nodes": {
 "PATH:Skeleton3D": {
-"retarget/bone_map": Resource("res://Assets/animations/mixamo_bone_map.tres")
+"retarget/bone_map": Resource("res://Assets/animations/mixamo_bone_map.tres"),
+"retarget/rest_fixer/fix_silhouette/enable": true
 }
 }
 }

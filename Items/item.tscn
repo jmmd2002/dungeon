@@ -43,3 +43,5 @@ mesh = SubResource("BoxMesh_7x0ad")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=793794723]
 replication_config = SubResource("SceneReplicationConfig_bkywi")
+
+[node name="Grip" type="Marker3D" parent="." unique_id=1288416519]

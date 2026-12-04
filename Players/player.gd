@@ -14,6 +14,8 @@ const DEAD_HEIGHT: float = -0.5 # Lying down
 @onready var interactor: Interactor = $Head/View/InteractRay
 @onready var hold_point: Marker3D = $Head/View/HoldPoint
 @onready var left_hold_point: Marker3D = $Head/View/LeftHoldPoint
+@onready var right_hand_point: Marker3D = $Model/Armature/GeneralSkeleton/RightHand/HandPoint
+@onready var left_hand_point: Marker3D = $Model/Armature/GeneralSkeleton/LeftHand/HandPoint
 @onready var inventory: Inventory = $Inventory
 @onready var spectator: Spectator = $ThirdPerson
 
@@ -139,6 +141,11 @@ func can_look() -> bool:
 
 func can_act() -> bool: # Use items and interact
 	return not is_dead()
+
+func get_hand_transform(left: bool) -> Transform3D:
+	if is_multiplayer_authority():
+		return (left_hold_point if left else hold_point).global_transform
+	return (left_hand_point if left else right_hand_point).global_transform
 
 
 ############################

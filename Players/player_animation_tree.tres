@@ -1,4 +1,7 @@
-[gd_resource type="AnimationNodeStateMachine" format=3]
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://gaflxj70jrfo"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fall1"]
+animation = &"fall/mixamo_com"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3noks"]
 animation = &"knock_down"
@@ -69,9 +72,6 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wp1ds"]
 xfade_time = 0.2
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fall1"]
-animation = &"fall/mixamo_com"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_takeoff"]
 xfade_time = 0.15

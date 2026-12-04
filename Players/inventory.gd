@@ -34,10 +34,10 @@ func _process(_delta: float) -> void:
 	for slot: int in SIZE:
 		var item: Item = Game.items.get_item(slots[slot]) # null for empty slots
 		if item != null:
-			item.follow_hand(player.hold_point.global_transform, slot == selected_slot)
+			item.follow_hand(player.get_hand_transform(false), slot == selected_slot)
 	var left_item: Item = Game.items.get_item(slots[LEFT_HAND])
 	if left_item != null:
-		left_item.follow_hand(player.left_hold_point.global_transform, not is_left_hand_blocked())
+		left_item.follow_hand(player.get_hand_transform(true), not is_left_hand_blocked())
 
 ##############################
 # Getters

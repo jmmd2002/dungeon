@@ -4,6 +4,7 @@ extends StaticBody3D
 var is_held: bool = false #synched
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var interactable: Interactable = $Interactable
+@onready var grip: Marker3D = $Grip
 const MAX_DROP_DISTANCE: float = 10.0
 
 # Item properties
@@ -12,6 +13,8 @@ const MAX_DROP_DISTANCE: float = 10.0
 @export var value: int = 0
 @export var half_height: float = 0.15 # Distance from the center to the bottom
 @export var two_handed: bool = false
+
+var hold_offset: Transform3D = Transform3D.IDENTITY
 
 
 ##############################
@@ -34,7 +37,6 @@ func request_pickup() -> bool:
 	return true
 
 func request_drop() -> void:
-	await get_tree().physics_frame 
 	var from: Vector3 = global_position
 	var to: Vector3 = from + Vector3.DOWN * MAX_DROP_DISTANCE
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, 1)
@@ -78,4 +80,4 @@ func follow_hand(hand: Transform3D, shown: bool) -> void:
 		return # Being dropped: the host's landing spot wins
 	visible = shown
 	if shown:
-		set_pose(hand)
+		set_pose(hand * hold_offset * grip.transform.affine_inverse())

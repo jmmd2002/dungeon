@@ -2,9 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://copu7raa2wowx" path="res://Items/item.tscn" id="1_5f14o"]
 [ext_resource type="Script" uid="uid://ckctwc2r40axe" path="res://Items/Weapons/sword.gd" id="2_w2n76"]
+[ext_resource type="Script" uid="uid://clfq3fatkyb6b" path="res://Effects/damage_effect.gd" id="3_5v4qg"]
+
+[sub_resource type="Resource" id="Resource_yag2d"]
+script = ExtResource("3_5v4qg")
+amount = 0.35
+metadata/_custom_type_script = "uid://clfq3fatkyb6b"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j5iem"]
-size = Vector3(0.3, 0.3, 0.3)
+size = Vector3(0.08, 0.08, 0.9)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5iem"]
 albedo_color = Color(1, 0, 0, 1)
@@ -14,6 +20,7 @@ size = Vector3(0.08, 0.08, 0.9)
 
 [node name="Sword" unique_id=960589478 instance=ExtResource("1_5f14o")]
 script = ExtResource("2_w2n76")
+damage = SubResource("Resource_yag2d")
 display_name = "Sword"
 weight = 0.04
 value = 40
@@ -25,3 +32,6 @@ shape = SubResource("BoxShape3D_j5iem")
 [node name="MeshInstance3D" parent="." index="2" unique_id=492834884]
 material_override = SubResource("StandardMaterial3D_j5iem")
 mesh = SubResource("BoxMesh_j5iem")
+
+[node name="Grip" parent="." index="4" unique_id=1288416519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.35)
